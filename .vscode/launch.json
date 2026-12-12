@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Home Assistant (dev instance)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "homeassistant",
+      "args": ["--config", "${workspaceFolder}/config"],
+      "preLaunchTask": "Link integration",
+      "justMyCode": false
+    },
+    {
+      "name": "Probe Sonos Port",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/probe_port.py",
+      "args": ["${input:sonosName}"],
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    { "id": "sonosName", "type": "promptString", "description": "Sonos room name", "default": "Port" }
+  ]
+}

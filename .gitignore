@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+# Local HA dev instance: keep only the yaml we wrote.
+config/*
+!config/configuration.yaml

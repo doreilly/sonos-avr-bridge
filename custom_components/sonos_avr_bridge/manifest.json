@@ -1,0 +1,13 @@
+{
+  "domain": "sonos_avr_bridge",
+  "name": "Sonos AVR Bridge",
+  "after_dependencies": ["sonos", "denonavr", "onkyo", "yamaha_musiccast", "anthemav", "arcam_fmj"],
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/doreilly/sonos-avr-bridge",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/doreilly/sonos-avr-bridge/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

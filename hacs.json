@@ -1,0 +1,5 @@
+{
+  "name": "Sonos AVR Bridge",
+  "homeassistant": "2026.10.0",
+  "render_readme": true
+}

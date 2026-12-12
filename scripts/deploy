@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Copy the integration to a Home Assistant OS box and restart HA Core.
+#
+# Needs the "Advanced SSH & Web Terminal" add-on (or the official "Terminal & SSH"
+# add-on) with key auth. Set HA_SSH to the ssh destination, e.g.:
+#   HA_SSH=root@homeassistant.local scripts/deploy
+set -euo pipefail
+cd "$(dirname "$0")/.."
+: "${HA_SSH:?set HA_SSH, e.g. root@homeassistant.local}"
+
+tar -C custom_components --exclude __pycache__ -czf - sonos_avr_bridge \
+  | ssh "$HA_SSH" 'mkdir -p /config/custom_components && rm -rf /config/custom_components/sonos_avr_bridge && tar -C /config/custom_components -xzf -'
+
+if [[ "${1:-}" != "--no-restart" ]]; then
+  ssh "$HA_SSH" 'ha core check && ha core restart'
+fi

@@ -1,0 +1,18 @@
+# Minimal dev instance. `frontend` pulls in onboarding, config UI, websocket API, etc.
+# Add Sonos and the Denon via Settings -> Devices & services, as in production.
+homeassistant:
+  name: Bridge Dev
+  debug: true  # asyncio debug: flags blocking calls in the event loop
+
+frontend:
+config:
+history:
+logbook:
+
+logger:
+  default: info
+  logs:
+    custom_components.sonos_avr_bridge: debug
+    homeassistant.components.sonos: info
+    homeassistant.components.denonavr: info
+    denonavr: info

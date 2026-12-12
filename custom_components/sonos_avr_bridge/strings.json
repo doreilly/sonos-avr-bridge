@@ -1,0 +1,111 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bridge a Sonos player to a receiver",
+        "description": "When this Sonos player starts playing, the receiver will power on and switch to its input.",
+        "data": {
+          "sonos_entity": "Sonos player",
+          "avr_entry": "Receiver"
+        }
+      },
+      "zone": {
+        "title": "Zone",
+        "description": "Which zone of {receiver} should play the Sonos player?",
+        "data": { "avr_entity": "Zone" }
+      },
+      "source": {
+        "title": "Input and volume",
+        "data": {
+          "source": "Receiver input the Sonos player is connected to",
+          "volume_mode": "Line-out level set in the Sonos app"
+        },
+        "data_description": {
+          "source": "As named on the receiver (e.g. \"Sonos\"), not the connector (e.g. \"OPT 1\").",
+          "volume_mode": "Set this to match Sonos app → Settings → System → (player) → Line-Out Level."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "That entity is not in the entity registry."
+    },
+    "abort": {
+      "already_configured": "That Sonos player is already bridged.",
+      "no_receivers": "No supported receiver integration is set up. Add your receiver (e.g. Denon AVR) first."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Behaviour",
+        "data": {
+          "volume_mode": "Line-out level set in the Sonos app",
+          "takeover": "When the receiver is already in use on another input",
+          "sound_mode": "Sound mode on start",
+          "idle_timeout": "Power off after not playing for"
+        },
+        "data_description": {
+          "idle_timeout": "Only if the zone is still on the Sonos input. 0 = never."
+        }
+      },
+      "volume": {
+        "title": "Volume",
+        "description": "Values are in {unit}, as the receiver displays them.",
+        "data": {
+          "volume_min": "Receiver volume at Sonos volume 0",
+          "volume_max": "Receiver volume at Sonos volume 100",
+          "start_volume_max": "Maximum volume when starting",
+          "sync_mute": "Sync mute",
+          "preset_volume": "Receiver volume when starting"
+        },
+        "data_description": {
+          "volume_max": "The Sonos slider can never take the receiver above this.",
+          "start_volume_max": "If the Sonos volume maps higher than this when playback starts, both are lowered to it.",
+          "preset_volume": "The Port controls loudness itself; the receiver is set to this level each time it switches to Sonos."
+        }
+      }
+    },
+    "error": {
+      "range": "The volume at Sonos 0 must be lower than the volume at Sonos 100."
+    }
+  },
+  "selector": {
+    "volume_mode": {
+      "options": {
+        "pass_through": "Pass-through (Sonos volume controls the receiver)",
+        "fixed": "Fixed or Variable (receiver preset once)"
+      }
+    },
+    "takeover": {
+      "options": {
+        "always": "Switch to Sonos anyway",
+        "when_off": "Leave it alone"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "disabled": "Disabled",
+          "unavailable": "Device unavailable",
+          "standby": "Standby",
+          "starting": "Starting receiver",
+          "active": "Playing",
+          "idle": "Idle"
+        }
+      },
+      "power_off_at": { "name": "Auto power-off" }
+    },
+    "switch": {
+      "enabled": { "name": "Enabled" }
+    }
+  },
+  "issues": {
+    "denon_telnet_disabled": {
+      "title": "Turn on telnet for {receiver}",
+      "description": "{bridge} syncs volume in pass-through mode, but the Denon integration for {receiver} is polling every 10 seconds, so volume changes will lag.\n\nGo to Settings → Devices & services → Denon AVR → Configure, and turn on \"Use telnet\"."
+    }
+  }
+}
