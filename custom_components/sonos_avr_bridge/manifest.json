@@ -2,6 +2,7 @@
   "domain": "sonos_avr_bridge",
   "name": "Sonos AVR Bridge",
   "after_dependencies": ["sonos", "denonavr", "onkyo", "yamaha_musiccast", "anthemav", "arcam_fmj"],
+  "categories": ["media_entertainment.speakers_audio"],
   "codeowners": ["@doreilly"],
   "config_flow": true,
   "documentation": "https://github.com/doreilly/sonos-avr-bridge",
